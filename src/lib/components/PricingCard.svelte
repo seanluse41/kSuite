@@ -44,14 +44,16 @@
 		{/each}
 	</ul>
 
-	<a
-		href={href}
-		class={`mt-auto inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition ${
-			highlight
-				? 'bg-teal-600 text-white shadow-md shadow-teal-600/20 hover:bg-teal-700'
-				: 'border border-slate-300 text-slate-700 hover:border-slate-400 hover:bg-slate-50'
-		}`}
-	>
-		{cta}
-	</a>
+	<div class="mt-auto">
+		<a
+			href={href}
+			class={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition ${
+				highlight
+					? 'bg-teal-600 text-white shadow-md shadow-teal-600/20 hover:bg-teal-700'
+					: 'border border-slate-300 text-slate-700 hover:border-slate-400 hover:bg-slate-50'
+			}`}
+		>
+			{cta}
+		</a>
+	</div>
 </div>

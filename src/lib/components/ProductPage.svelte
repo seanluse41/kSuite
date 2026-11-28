@@ -135,7 +135,7 @@
 			<div class="mx-auto max-w-2xl text-center">
 				<p class="text-sm font-semibold uppercase tracking-widest text-teal-600">Pricing</p>
 				<h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">料金</h2>
-				<p class="mt-4 text-base leading-7 text-slate-600">月額（税抜）・1ドメインあたり。</p>
+				<p class="mt-4 text-base leading-7 text-slate-600">月額（税込）・1ドメインあたり。</p>
 			</div>
 			<div class="mx-auto mt-12 max-w-md">
 				<PricingCard {...product.pricing} />

@@ -191,7 +191,7 @@
 				<p class="text-sm font-semibold uppercase tracking-widest text-teal-600">Pricing</p>
 				<h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">料金プラン</h2>
 				<p class="mt-4 text-base leading-7 text-slate-600">
-					すべて1ドメインあたりの月額（税抜）。個別購入も、3つまとめてパックでも、お選びいただけます。
+					すべて1ドメインあたりの月額（税込）。個別購入も、3つまとめてパックでも、お選びいただけます。
 				</p>
 			</div>
 			<div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
