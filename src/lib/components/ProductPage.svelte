@@ -1,6 +1,7 @@
 <script>
 	import Icon from './Icon.svelte';
 	import MediaPlaceholder from './MediaPlaceholder.svelte';
+	import PricingCard from './PricingCard.svelte';
 
 	// product = {
 	// 	name, tag, audience, description,
@@ -128,8 +129,29 @@
 		</div>
 	</section>
 
+	<!-- Pricing -->
+	<section id="pricing" class="scroll-mt-20 py-20 sm:py-24">
+		<div class="mx-auto max-w-6xl px-4 sm:px-6">
+			<div class="mx-auto max-w-2xl text-center">
+				<p class="text-sm font-semibold uppercase tracking-widest text-teal-600">Pricing</p>
+				<h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">料金</h2>
+				<p class="mt-4 text-base leading-7 text-slate-600">月額（税抜）・1ドメインあたり。</p>
+			</div>
+			<div class="mx-auto mt-12 max-w-md">
+				<PricingCard {...product.pricing} />
+			</div>
+			<p class="mt-8 text-center text-sm leading-6 text-slate-600">
+				3つのプロダクトをまとめてご利用になりたい方には、
+				<a href="/#pricing" class="font-semibold text-teal-600 transition hover:text-teal-700">
+					kSuiteパック（¥1,000/月 + 従量課金）
+				</a>
+				をご用意しています。
+			</p>
+		</div>
+	</section>
+
 	<!-- Media -->
-	<section class="py-20 sm:py-24">
+	<section class="border-y border-slate-200 bg-slate-50 py-20 sm:py-24">
 		<div class="mx-auto max-w-6xl px-4 sm:px-6">
 			<div class="max-w-2xl">
 				<p class="text-sm font-semibold uppercase tracking-widest text-teal-600">Media</p>

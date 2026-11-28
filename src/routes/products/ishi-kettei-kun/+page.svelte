@@ -1,5 +1,6 @@
 <script>
 	import ProductPage from '#lib/components/ProductPage.svelte';
+	import { getPlan } from '#lib/pricing.js';
 
 	const product = {
 		name: '意思決定くん',
@@ -56,6 +57,7 @@
 		ctaTitle: '意思決定くんで、決定をデータにする',
 		ctaBody:
 		 '価格・デモ・導入のご相談は、メールにてお受けしています。お気軽にご連絡ください。',
+		pricing: getPlan('ishi-kettei-kun'),
 	};
 </script>
 

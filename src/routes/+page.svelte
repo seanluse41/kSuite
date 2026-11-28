@@ -2,6 +2,8 @@
 	import Header from '#lib/components/Header.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import ProductCard from '#lib/components/ProductCard.svelte';
+	import PricingCard from '#lib/components/PricingCard.svelte';
+	import { plans, pack } from '#lib/pricing.js';
 
 	// TODO: 問い合わせ先メールアドレスを確定して差し替え
 	const CONTACT_EMAIL = '';
@@ -87,7 +89,7 @@
 		<nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 sm:flex">
 			<a href="#products" class="transition hover:text-slate-900">プロダクト</a>
 			<a href="#use-cases" class="transition hover:text-slate-900">用途</a>
-			<a href="#pack" class="transition hover:text-slate-900">パック</a>
+			<a href="#pricing" class="transition hover:text-slate-900">料金</a>
 			<a href="#contact" class="transition hover:text-slate-900">お問い合わせ</a>
 		</nav>
 		<a
@@ -182,34 +184,21 @@
 		</div>
 	</section>
 
-	<!-- Pack -->
-	<section id="pack" class="scroll-mt-20 py-20 sm:py-24">
+	<!-- Pricing -->
+	<section id="pricing" class="scroll-mt-20 bg-slate-50 py-20 sm:py-24">
 		<div class="mx-auto max-w-6xl px-4 sm:px-6">
-			<div class="relative overflow-hidden rounded-3xl bg-slate-900 px-6 py-14 text-center sm:px-14 sm:py-16">
-				<div class="pointer-events-none absolute inset-0" aria-hidden="true">
-					<div class="absolute -top-24 right-0 h-64 w-64 rounded-full bg-teal-500/20 blur-3xl"></div>
-					<div class="absolute -bottom-24 left-0 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl"></div>
-				</div>
-				<div class="relative">
-					<p class="text-sm font-semibold uppercase tracking-widest text-teal-400">kSuite Pack</p>
-					<h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">3つをまとめて、お得に。</h2>
-					<p class="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-300">
-						kGuide・意思決定くん・kintoneホスト型MCPサーバーをセットで利用。
-						個別購入よりもお得に、kintone×AIのワークフローを一式揃えられます。
-					</p>
-					<ul class="mx-auto mt-8 flex max-w-2xl flex-col items-center justify-center gap-3 text-sm text-slate-200 sm:flex-row sm:gap-8">
-						<li class="flex items-center gap-2"><span class="h-4 w-4 text-teal-400"><Icon name="check" /></span>kGuide</li>
-						<li class="flex items-center gap-2"><span class="h-4 w-4 text-teal-400"><Icon name="check" /></span>意思決定くん</li>
-						<li class="flex items-center gap-2"><span class="h-4 w-4 text-teal-400"><Icon name="check" /></span>ホスト型MCPサーバー</li>
-					</ul>
-					<a
-						href="#contact"
-						class="mt-10 inline-flex items-center justify-center gap-2 rounded-xl bg-teal-500 px-8 py-3.5 text-base font-semibold text-white shadow-md shadow-teal-500/30 transition hover:bg-teal-400"
-					>
-						パックの価格を問い合わせる
-						<span class="h-5 w-5"><Icon name="arrow" /></span>
-					</a>
-				</div>
+			<div class="mx-auto max-w-2xl text-center">
+				<p class="text-sm font-semibold uppercase tracking-widest text-teal-600">Pricing</p>
+				<h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">料金プラン</h2>
+				<p class="mt-4 text-base leading-7 text-slate-600">
+					すべて1ドメインあたりの月額（税抜）。個別購入も、3つまとめてパックでも、お選びいただけます。
+				</p>
+			</div>
+			<div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+				{#each plans as plan}
+					<PricingCard {...plan} />
+				{/each}
+				<PricingCard {...pack} highlight cta="パックで問い合わせる" />
 			</div>
 		</div>
 	</section>

@@ -1,5 +1,6 @@
 <script>
 	import ProductPage from '#lib/components/ProductPage.svelte';
+	import { getPlan } from '#lib/pricing.js';
 
 	const product = {
 		name: 'kintoneホスト型MCPサーバー',
@@ -62,6 +63,7 @@
 		ctaTitle: 'AIに「確実に」働いてもらう',
 		ctaBody:
 		 '価格・デモ・導入のご相談は、メールにてお受けしています。お気軽にご連絡ください。',
+		pricing: getPlan('hosted-mcp'),
 	};
 </script>
 

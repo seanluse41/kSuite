@@ -10,7 +10,7 @@
 		<nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 sm:flex">
 			<a href="/#products" class="transition hover:text-slate-900">プロダクト</a>
 			<a href="/#use-cases" class="transition hover:text-slate-900">用途</a>
-			<a href="/#pack" class="transition hover:text-slate-900">パック</a>
+			<a href="/#pricing" class="transition hover:text-slate-900">料金</a>
 			<a href="/#contact" class="transition hover:text-slate-900">お問い合わせ</a>
 		</nav>
 		<a

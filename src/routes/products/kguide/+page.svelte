@@ -1,5 +1,6 @@
 <script>
 	import ProductPage from '#lib/components/ProductPage.svelte';
+	import { getPlan } from '#lib/pricing.js';
 
 	const product = {
 		name: 'kGuide',
@@ -56,6 +57,7 @@
 		ctaTitle: 'kGuideで「使われないアプリ」をなくす',
 		ctaBody:
 		 '価格・デモ・導入のご相談は、メールにてお受けしています。お気軽にご連絡ください。',
+		pricing: getPlan('kguide'),
 	};
 </script>
 
