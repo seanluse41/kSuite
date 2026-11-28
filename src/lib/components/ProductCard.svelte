@@ -1,7 +1,7 @@
 <script>
 	import Icon from './Icon.svelte';
 
-	let { name, tag, description, features, icon, audience, useCase } = $props();
+	let { name, tag, description, features, icon, audience, useCase, href = '#contact' } = $props();
 </script>
 
 <div class="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
@@ -33,10 +33,10 @@
 	</div>
 
 	<a
-		href="#contact"
+		href={href}
 		class="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-teal-600 transition hover:text-teal-700"
 	>
-		問い合わせる
+		詳細を見る
 		<span class="h-4 w-4 transition group-hover:translate-x-0.5"><Icon name="arrow" /></span>
 	</a>
 </div>

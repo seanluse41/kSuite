@@ -1,4 +1,5 @@
 <script>
+	import Header from '#lib/components/Header.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import ProductCard from '#lib/components/ProductCard.svelte';
 
@@ -20,6 +21,7 @@
 			useCase:
 			 'アプリの多い大規模組織、または他部門が作ったアプリへの入力時。書面やスクリーンショットのガイドは不要で、ガイドはkintone内でいつでも更新できます。',
 			icon: 'bulb',
+			href: '/products/kguide',
 		},
 		{
 			name: '意思決定くん',
@@ -35,6 +37,7 @@
 			useCase:
 			 '会議での決定は記録に残りにくいもの。投票が該当レコードのコメント欄に隣接して置かれるため、決定が構造化されたデータとして残り続けます。',
 			icon: 'scale',
+			href: '/products/shidouketsu-kun',
 		},
 		{
 			name: 'kintoneホスト型MCPサーバー',
@@ -51,6 +54,7 @@
 			useCase:
 			 'AIに「自由に」ではなく「確実に」働いてほしい場面に。小規模チームから大企業までどなたでも利用できます（詳細は「用途」セクションへ）。',
 			icon: 'server',
+			href: '/products/hosted-mcp',
 		},
 	];
 
@@ -79,12 +83,7 @@
 <!-- Header -->
 <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur">
 	<div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-		<a href="#" class="flex items-center gap-2.5">
-			<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 font-bold text-white">
-				k
-			</span>
-			<span class="text-lg font-bold tracking-tight text-slate-900">kSuite</span>
-		</a>
+		<Header />
 		<nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 sm:flex">
 			<a href="#products" class="transition hover:text-slate-900">プロダクト</a>
 			<a href="#use-cases" class="transition hover:text-slate-900">用途</a>
@@ -242,12 +241,7 @@
 <!-- Footer -->
 <footer class="border-t border-slate-200 bg-white py-10">
 	<div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
-		<div class="flex items-center gap-2.5">
-			<span class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-600 text-sm font-bold text-white">
-				k
-			</span>
-			<span class="font-bold text-slate-900">kSuite</span>
-		</div>
+		<Header />
 		<p class="text-sm text-slate-500">© 2026 kSuite. All rights reserved.</p>
 	</div>
 </footer>
