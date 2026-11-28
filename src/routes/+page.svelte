@@ -3,83 +3,11 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import ProductCard from '#lib/components/ProductCard.svelte';
 	import PricingCard from '#lib/components/PricingCard.svelte';
-	import { plans, pack } from '#lib/pricing.js';
+	import { productCards, useCases } from '#lib/data/homepage.js';
+	import { plans, pack } from '#lib/data/pricing.js';
 
 	// TODO: 問い合わせ先メールアドレスを確定して差し替え
 	const CONTACT_EMAIL = '';
-
-	const products = [
-		{
-			name: 'kGuide',
-			tag: 'ガイド付きオンボーディング',
-			audience: '中堅〜大企業向け',
-			description:
-			 'アプリ内にガイド付きオンボーディングツアーを作るプラグイン。操作手順を知らないユーザーはツアーを起動するだけで、データの入れ方をステップごとに案内されます。',
-			features: [
-				'アプリ内でツアーを作成',
-				'ユーザーはワンタップでツアー開始',
-				'データ入力をステップごとに案内',
-			],
-			useCase:
-			 'アプリの多い大規模組織、または他部門が作ったアプリへの入力時。書面やスクリーンショットのガイドは不要で、ガイドはkintone内でいつでも更新できます。',
-			icon: 'bulb',
-			href: '/products/kguide',
-		},
-		{
-			name: '意思決定くん',
-			tag: 'コメント欄投票で意思決定',
-			audience: '中堅〜大企業向け',
-			description:
-			 'アプリのコメント欄でそのまま投票を作成できるプラグイン。指定したユーザーとチームに自動で通知し、締切に達したら結果を全員に自動で通知します。',
-			features: [
-				'コメント欄で投票を作成',
-				'ユーザー・チームへの自動通知',
-				'締切に結果を全員へ自動通知',
-			],
-			useCase:
-			 '会議での決定は記録に残りにくいもの。投票が該当レコードのコメント欄に隣接して置かれるため、決定が構造化されたデータとして残り続けます。',
-			icon: 'scale',
-			href: '/products/ishi-kettei-kun',
-		},
-		{
-			name: 'kintoneホスト型MCPサーバー',
-			tag: 'MCPによる精密なAI連携',
-			audience: '全規模対応',
-			description:
-			 '1ドメイン1インスタンスでプロビジョニングされるホスト型MCPサーバー。アプリにインストールし、インテントベースのツールを定義するだけで、MCPを接続できるあらゆるAIがあなたのkintoneを使えます。',
-			features: [
-				'1ドメイン1インスタンス・運用ゼロ',
-				'フィールド単位でAIが見る情報を選択',
-				'固定値でAIのハルシネーションを排除',
-				'ユーザー単位の権限管理と詳細ログ',
-			],
-			useCase:
-			 'AIに「自由に」ではなく「確実に」働いてほしい場面に。小規模チームから大企業までどなたでも利用できます（詳細は「用途」セクションへ）。',
-			icon: 'server',
-			href: '/products/hosted-mcp',
-		},
-	];
-
-	const useCases = [
-		{
-			title: 'AIによる精密なデータ入出',
-			description:
-			 'AIが見られるフィールドと入力を固定値にロック。AIが勝手に決めた値ではなく、あなたが定義した形でしか入力されない。',
-			icon: 'target',
-		},
-		{
-			title: 'プライバシー・セキュリティ・コンプライアンス',
-			description:
-			 'AIが参照できるフィールドを限定できるため、外部に送信してはならないデータを確実に守ります。',
-			icon: 'lock',
-		},
-		{
-			title: '社外の方とのAI経由インターフェース',
-			description:
-			 '組織外の方もAI経由であなたのkintoneとやりとりでき、しかも入力形式はあなたの指定どおり。',
-			icon: 'users',
-		},
-	];
 </script>
 
 <!-- Header -->
@@ -151,7 +79,7 @@
 				</p>
 			</div>
 			<div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-				{#each products as p}
+				{#each productCards as p}
 					<ProductCard
 						{...p}
 					/>
