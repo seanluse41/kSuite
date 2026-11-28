@@ -37,7 +37,7 @@
 			useCase:
 			 '会議での決定は記録に残りにくいもの。投票が該当レコードのコメント欄に隣接して置かれるため、決定が構造化されたデータとして残り続けます。',
 			icon: 'scale',
-			href: '/products/shidouketsu-kun',
+			href: '/products/ishi-kettei-kun',
 		},
 		{
 			name: 'kintoneホスト型MCPサーバー',
