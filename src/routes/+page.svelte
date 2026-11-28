@@ -8,39 +8,61 @@
 	const products = [
 		{
 			name: 'kGuide',
-			tag: 'AIアプリ構築ガイド',
+			tag: 'ガイド付きオンボーディング',
 			description:
-			 'やりたいことを日本語で伝えるだけで、kintoneのアプリ設計・フィールド構成・数式の作り方をステップごとに案内。初心者でも自信を持ってアプリを作れます。',
+			 'アプリ内にガイド付きオンボーディングツアーを作るプラグイン。管理者がアプリ内でツアーを作成し、操作手順を知らないユーザーはツアーを起動するだけで、データの入れ方をステップごとに案内されます。',
 			features: [
-				'自然言語でアプリ設計',
-				'フィールド・数式の提案',
-				'ベストプラクティス提示',
+				'アプリ内でツアーを作成',
+				'ユーザーはワンタップでツアー開始',
+				'データ入力をステップごとに案内',
 			],
 			icon: 'bulb',
 		},
 		{
 			name: '意思決定くん',
-			tag: 'AI意思決定支援',
+			tag: 'コメント欄投票で意思決定',
 			description:
-			 '選択肢の整理からメリット・デメリットの整理、根拠に基づく評価までをAIがサポート。会議を速くし、決定内容を明確な記録として残します。',
+			 'アプリのコメント欄でそのまま投票を作成できるプラグイン。指定したユーザーとチームに自動で通知し、締切に達したら結果を全員に自動で通知します。',
 			features: [
-				'選択肢の構造化',
-				'メリット・デメリット整理',
-				'決定内容の自動記録',
+				'コメント欄で投票を作成',
+				'ユーザー・チームへの自動通知',
+				'締切に結果を全員へ自動通知',
 			],
 			icon: 'scale',
 		},
 		{
 			name: 'kintoneホスト型MCPサーバー',
-			tag: 'kintone×AIを接続',
+			tag: 'MCPによる精密なAI連携',
 			description:
-			 'ClaudeなどのAIアシスタントが、kintoneのレコードを読める・書けるようになるホスト型MCPサーバー。サーバーの構築・運用は不要です。',
+			 '1ドメイン1インスタンスでプロビジョニングされるホスト型MCPサーバー。アプリにインストールし、インテントベースのツールを定義するだけで、MCPを接続できるあらゆるAIがあなたのkintoneを使えます。',
 			features: [
-			 'ホスト型で導入即利用',
-			 'レコードの読み書き(MCP)',
-			 '主要AIツールに対応',
+				'1ドメイン1インスタンス・運用ゼロ',
+				'フィールド単位でAIが見る情報を選択',
+				'固定値でAIのハルシネーションを排除',
+				'ユーザー単位の権限管理と詳細ログ',
 			],
 			icon: 'server',
+		},
+	];
+
+	const useCases = [
+		{
+			title: 'AIによる精密なデータ入出',
+			description:
+			 'AIが見られるフィールドと入力を固定値にロック。AIが勝手に決めた値ではなく、あなたが定義した形でしか入力されない。',
+			icon: 'target',
+		},
+		{
+			title: 'プライバシー・セキュリティ・コンプライアンス',
+			description:
+			 'AIが参照できるフィールドを限定できるため、外部に送信してはならないデータを確実に守ります。',
+			icon: 'lock',
+		},
+		{
+			title: '社外の方とのAI経由インターフェース',
+			description:
+			 '組織外の方もAI経由であなたのkintoneとやりとりでき、しかも入力形式はあなたの指定どおり。',
+			icon: 'users',
 		},
 	];
 </script>
@@ -56,6 +78,7 @@
 		</a>
 		<nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 sm:flex">
 			<a href="#products" class="transition hover:text-slate-900">プロダクト</a>
+			<a href="#use-cases" class="transition hover:text-slate-900">用途</a>
 			<a href="#pack" class="transition hover:text-slate-900">パック</a>
 			<a href="#contact" class="transition hover:text-slate-900">お問い合わせ</a>
 		</nav>
@@ -79,14 +102,14 @@
 		<div class="mx-auto max-w-6xl px-4 py-24 text-center sm:px-6 sm:py-32">
 			<p class="mx-auto inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-4 py-1.5 text-sm font-medium text-teal-700">
 				<span class="h-4 w-4 text-teal-500"><Icon name="bolt" /></span>
-				kintone向けAIプラグイン3点
+				kintone向けプラグイン3点
 			</p>
 			<h1 class="mx-auto mt-6 max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl sm:leading-tight">
 				kintoneに、AIの力を。
 			</h1>
 			<p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
-				kSuiteは、kintoneを拡張するAIプラグインのセットです。<br class="hidden sm:block" />
-				アプリは早く構築し、判断は速く決め、AIをkintoneデータに直接つなげます。
+				kSuiteは、kintoneを拡張するプラグインの3点セット。<br class="hidden sm:block" />
+				ガイド付きオンボーディングツアー、コメント欄投票による意思決定、MCPによる精密なAI連携。
 			</p>
 			<div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
 				<a
@@ -114,7 +137,7 @@
 				<p class="text-sm font-semibold uppercase tracking-widest text-teal-600">Products</p>
 				<h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">3つのプロダクト</h2>
 				<p class="mt-4 text-base leading-7 text-slate-600">
-					それぞれ単体でご購入いただけます。kintoneの「作る・決める・つなぐ」の3つを、AIで底上げします。
+					それぞれ単体でご購入いただけます。「人をガイドする」「意見をまとめる」「AIにつなぐ」— kintoneの3つの課題をカバーします。
 				</p>
 			</div>
 			<div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -122,6 +145,30 @@
 					<ProductCard
 						{...p}
 					/>
+				{/each}
+			</div>
+		</div>
+	</section>
+
+	<!-- Use cases -->
+	<section id="use-cases" class="scroll-mt-20 border-y border-slate-200 bg-white py-20 sm:py-24">
+		<div class="mx-auto max-w-6xl px-4 sm:px-6">
+			<div class="mx-auto max-w-2xl text-center">
+				<p class="text-sm font-semibold uppercase tracking-widest text-teal-600">Use Cases</p>
+				<h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">こんな場面で、MCPサーバー</h2>
+				<p class="mt-4 text-base leading-7 text-slate-600">
+					AIに「もっと自由に」ではなく「確実に」使ってほしいときに。
+				</p>
+			</div>
+			<div class="mt-14 grid gap-10 sm:grid-cols-3">
+				{#each useCases as uc}
+					<div class="text-center sm:text-left">
+						<div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-600 ring-1 ring-teal-100 sm:mx-0">
+							<span class="h-6 w-6"><Icon name={uc.icon} /></span>
+						</div>
+						<h3 class="mt-4 text-lg font-bold text-slate-900">{uc.title}</h3>
+						<p class="mt-2 text-sm leading-6 text-slate-600">{uc.description}</p>
+					</div>
 				{/each}
 			</div>
 		</div>
