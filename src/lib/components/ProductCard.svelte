@@ -1,12 +1,17 @@
 <script>
 	import Icon from './Icon.svelte';
 
-	let { name, tag, description, features, icon } = $props();
+	let { name, tag, description, features, icon, audience, useCase } = $props();
 </script>
 
 <div class="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-	<div class="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-600 ring-1 ring-teal-100 transition duration-200 group-hover:bg-teal-600 group-hover:text-white">
-		<span class="h-6 w-6"><Icon {icon} /></span>
+	<div class="flex items-start justify-between gap-4">
+		<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-600 ring-1 ring-teal-100 transition duration-200 group-hover:bg-teal-600 group-hover:text-white">
+			<span class="h-6 w-6"><Icon {icon} /></span>
+		</div>
+		<span class="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-500">
+			{audience}
+		</span>
 	</div>
 
 	<p class="mt-5 text-sm font-semibold text-teal-600">{tag}</p>
@@ -21,6 +26,11 @@
 			</li>
 		{/each}
 	</ul>
+
+	<div class="mt-5 border-t border-slate-100 pt-4">
+		<p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Use case</p>
+		<p class="mt-1.5 text-sm leading-6 text-slate-600">{useCase}</p>
+	</div>
 
 	<a
 		href="#contact"
