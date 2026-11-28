@@ -1,5 +1,4 @@
 <script>
-	import Header from './Header.svelte';
 	import Icon from './Icon.svelte';
 	import MediaPlaceholder from './MediaPlaceholder.svelte';
 
@@ -13,27 +12,8 @@
 	let { product } = $props();
 </script>
 
-<header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur">
-	<div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-		<Header />
-		<nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 sm:flex">
-			<a href="/#products" class="transition hover:text-slate-900">プロダクト</a>
-			<a href="/#use-cases" class="transition hover:text-slate-900">用途</a>
-			<a href="/#pack" class="transition hover:text-slate-900">パック</a>
-			<a href="/#contact" class="transition hover:text-slate-900">お問い合わせ</a>
-		</nav>
-		<a
-			href="/#contact"
-			class="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700"
-		>
-			問い合わせ
-		</a>
-	</div>
-</header>
-
-<main>
-	<!-- Hero -->
-	<section class="relative overflow-hidden">
+<!-- Hero -->
+<section class="relative overflow-hidden">
 		<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
 			<div class="absolute -top-40 left-1/2 h-[28rem] w-[50rem] -translate-x-1/2 rounded-full bg-teal-200/50 blur-3xl"></div>
 			<div class="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-indigo-200/40 blur-3xl"></div>
@@ -57,7 +37,12 @@
 
 			<h1 class="mt-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">{product.name}</h1>
 			<p class="mt-3 text-xl font-semibold text-teal-600 sm:text-2xl">{product.tag}</p>
-			<p class="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">{product.description}</p>
+
+			<div class="mt-8">
+				<MediaPlaceholder label="プロダクトのスクリーンショット" sublabel="一目でプロダクトの外観が分かる画面" wide />
+			</div>
+
+			<p class="mt-8 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">{product.description}</p>
 
 			<div class="mt-10 flex flex-col gap-4 sm:flex-row">
 				<a
@@ -183,11 +168,3 @@
 			</div>
 		</div>
 	</section>
-</main>
-
-<footer class="border-t border-slate-200 bg-white py-10">
-	<div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
-		<Header />
-		<p class="text-sm text-slate-500">© 2026 kSuite. All rights reserved.</p>
-	</div>
-</footer>
