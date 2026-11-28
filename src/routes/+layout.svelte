@@ -7,6 +7,7 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<title>kSuite — kintone向けAIプラグイン3点セット</title>
 </svelte:head>
 
 {@render children()}

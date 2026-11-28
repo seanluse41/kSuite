@@ -1,1 +1,11 @@
 @import 'tailwindcss';
+
+@theme {
+	--font-sans:
+		'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP',
+		'Yu Gothic UI', Meiryo, system-ui, sans-serif;
+}
+
+html {
+	scroll-behavior: smooth;
+}
