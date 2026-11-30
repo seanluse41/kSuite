@@ -62,3 +62,8 @@ export function mergeProduct(product, bySlug) {
 		pricing: { ...product.pricing, ...stripePriceFields(prod) },
 	};
 }
+
+// kSuiteパックの価格表示（プロダクトページの相互参照用）。pack が未登録なら 500。
+export function packPrice(bySlug) {
+	return stripePriceFields(stripeProduct('pack', bySlug));
+}

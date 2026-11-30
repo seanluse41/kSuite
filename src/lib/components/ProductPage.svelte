@@ -8,9 +8,10 @@
 	// 	overview: [{ icon, title, description }],
 	// 	steps: [string],
 	// 	useCases: [{ icon, title, description }],
-	// 	ctaTitle, ctaBody
+	// 	ctaTitle, ctaBody, pricing
 	// }
-	let { product } = $props();
+	// pack = { name, price, period } — Stripe の kSuiteパック価格（相互参照用）
+	let { product, pack } = $props();
 </script>
 
 <!-- Hero -->
@@ -143,7 +144,7 @@
 			<p class="mt-8 text-center text-sm leading-6 text-slate-600">
 				3つのプロダクトをまとめてご利用になりたい方には、
 				<a href="/#pricing" class="font-semibold text-teal-600 transition hover:text-teal-700">
-					kSuiteパック（¥1,000/月 + 従量課金）
+					kSuiteパック（{pack.price}{pack.period} + 従量課金）
 				</a>
 				をご用意しています。
 			</p>

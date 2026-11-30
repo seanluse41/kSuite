@@ -12,4 +12,4 @@
 	/>
 </svelte:head>
 
-<ProductPage product={data.product} />
+<ProductPage product={data.product} pack={data.pack} />
