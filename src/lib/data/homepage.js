@@ -1,6 +1,7 @@
 // ホームページのコンテンツ。
 export const productCards = [
 	{
+		slug: 'kguide',
 		name: 'kGuide',
 		tag: 'ガイド付きオンボーディング',
 		audience: '中堅〜大企業向け',
@@ -17,6 +18,7 @@ export const productCards = [
 		href: '/products/kguide',
 	},
 	{
+		slug: 'ishi-kettei-kun',
 		name: '意思決定くん',
 		tag: 'コメント欄投票で意思決定',
 		audience: '中堅〜大企業向け',
@@ -33,6 +35,7 @@ export const productCards = [
 		href: '/products/ishi-kettei-kun',
 	},
 	{
+		slug: 'hosted-mcp',
 		name: 'kintoneホスト型MCPサーバー',
 		tag: 'MCPによる精密なAI連携',
 		audience: '全規模対応',

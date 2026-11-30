@@ -3,8 +3,8 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import ProductCard from '#lib/components/ProductCard.svelte';
 	import PricingCard from '#lib/components/PricingCard.svelte';
-	import { productCards, useCases } from '#lib/data/homepage.js';
-	import { plans, pack } from '#lib/data/pricing.js';
+
+	let { data } = $props();
 
 	// TODO: 問い合わせ先メールアドレスを確定して差し替え
 	const CONTACT_EMAIL = '';
@@ -79,7 +79,7 @@
 				</p>
 			</div>
 			<div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-				{#each productCards as p}
+				{#each data.productCards as p}
 					<ProductCard
 						{...p}
 					/>
@@ -99,7 +99,7 @@
 				</p>
 			</div>
 			<div class="mt-14 grid gap-10 sm:grid-cols-3">
-				{#each useCases as uc}
+				{#each data.useCases as uc}
 					<div class="text-center sm:text-left">
 						<div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-600 ring-1 ring-teal-100 sm:mx-0">
 							<span class="h-6 w-6"><Icon name={uc.icon} /></span>
@@ -123,10 +123,10 @@
 				</p>
 			</div>
 			<div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-				{#each plans as plan}
+				{#each data.plans as plan}
 					<PricingCard {...plan} />
 				{/each}
-				<PricingCard {...pack} highlight cta="パックで問い合わせる" />
+				<PricingCard {...data.pack} highlight cta="パックで問い合わせる" />
 			</div>
 		</div>
 	</section>

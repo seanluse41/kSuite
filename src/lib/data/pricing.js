@@ -41,6 +41,7 @@ export const plans = [
 ];
 
 export const pack = {
+	id: 'pack',
 	name: 'kSuiteパック',
 	price: '¥1,000',
 	period: '/月',
