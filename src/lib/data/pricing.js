@@ -1,11 +1,8 @@
-// 料金プランの単一のデータソース。
-// ホームページ・プロダクトページの料金セクションで共用。
+// 料金プランの文案（特徴・注記）。
+// プラン名・価格・期間は Stripe をデータソースとする（src/lib/catalog.js）。
 export const plans = [
 	{
 		id: 'kguide',
-		name: 'kGuide',
-		price: '¥500',
-		period: '/月',
 		note: '1ドメインあたり',
 		features: [
 			'ガイド付きオンボーディングツアー',
@@ -15,9 +12,6 @@ export const plans = [
 	},
 	{
 		id: 'ishi-kettei-kun',
-		name: '意思決定くん',
-		price: '¥500',
-		period: '/月',
 		note: '1ドメインあたり',
 		features: [
 			'コメント欄での投票作成',
@@ -27,9 +21,6 @@ export const plans = [
 	},
 	{
 		id: 'hosted-mcp',
-		name: 'kintoneホスト型MCPサーバー',
-		price: '¥500',
-		period: '/月',
 		note: '1ドメインあたり + 従量課金',
 		features: [
 			'1ドメイン1インスタンス・運用ゼロ',
@@ -42,9 +33,6 @@ export const plans = [
 
 export const pack = {
 	id: 'pack',
-	name: 'kSuiteパック',
-	price: '¥1,000',
-	period: '/月',
 	note: '+ 従量課金（ホスト型MCP）',
 	features: [
 		'全3プロダクトを含む',

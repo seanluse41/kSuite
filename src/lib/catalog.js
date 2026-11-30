@@ -1,46 +1,64 @@
 // SERVER-ONLY — client コードからインポートしないこと。
-// Stripe のデータ（プロダクト名・価格）を src/lib/data のローカルコンテンツにマージする。
-// Stripe が利用できない場合（キー未設定・APIエラー）はローカル値のままフォールバックする。
+// プロダクト名・説明文・価格は Stripe が唯一のデータソース。
+// ローカルデータ（src/lib/data）はマーケティング文案（overview/steps/feature 等）のみを持つ。
+// Stripe が取得できない・slug 未登録・価格欠如の場合は即エラー（ローカル値のフォールバックなし）。
+import { error } from '@sveltejs/kit';
 import { fetchStripeCatalog } from './stripe.js';
 
-export async function getCatalog() {
-	const stripe = await fetchStripeCatalog().catch(() => null);
-	const bySlug = new Map();
-	for (const p of stripe || []) if (p.slug) bySlug.set(p.slug, p);
-	return { stripe: stripe || [], bySlug };
+// slug → Stripe プロダクト の Map を返す。Stripe 不可到達時は 503。
+export async function requireCatalog() {
+	const catalog = await fetchStripeCatalog().catch(() => null);
+	if (!catalog) error(503, 'Stripe のカタログを取得できません');
+	return new Map(catalog.filter((p) => p.slug).map((p) => [p.slug, p]));
 }
 
 function formatJpy(amount) {
 	return '¥' + Number(amount).toLocaleString('ja-JP');
 }
 
-// Stripe プロダクトから最初の月額 JPY 価格を取り出す
-export function stripeMonthlyPrice(product) {
-	const price = (product?.prices || []).find((p) => p.currency === 'jpy' && p.interval === 'month');
-	return price || null;
+const PERIOD_LABELS = { day: '/日', week: '/週', month: '/月', year: '/年' };
+
+// slug 対応の Stripe プロダクトを返す。未登録なら 500。
+export function stripeProduct(slug, bySlug) {
+	const prod = bySlug.get(slug);
+	if (!prod) error(500, `Stripe に slug "${slug}" のプロダクトがありません`);
+	return prod;
 }
 
-// pricing.js の plan/pack へ Stripe 価格を反映
-export function mergePlan(plan, bySlug) {
-	const price = stripeMonthlyPrice(bySlug.get(plan.id));
-	if (!price) return plan;
-	return { ...plan, price: formatJpy(price.amount), period: '/月' };
+// { name, description } を Stripe から
+function stripeIdentity(prod) {
+	return { name: prod.name, description: prod.description || '' };
 }
 
-// ホームページカードへ Stripe の基本情報（name, description）を反映
+// { name, price, period } を Stripe の有効な JPY 価格から（月額を優先）
+function stripePriceFields(prod) {
+	const jpy = (prod.prices || []).filter((p) => p.currency === 'jpy' && p.amount != null);
+	const price = jpy.find((p) => p.interval === 'month') ?? jpy[0];
+	if (!price) error(500, `Stripe の "${prod.name}" に有効な JPY 価格がありません`);
+	return {
+		name: prod.name,
+		price: formatJpy(price.amount),
+		period: PERIOD_LABELS[price.interval] ?? '',
+	};
+}
+
+// ホームページカードへ Stripe の name・description を反映
 export function mergeCard(card, bySlug) {
-	const prod = bySlug.get(card.slug);
-	if (!prod) return card;
-	return { ...card, name: prod.name, description: prod.description || card.description };
+	return { ...card, ...stripeIdentity(stripeProduct(card.slug, bySlug)) };
 }
 
-// プロダクトページへ Stripe の name・価格を反映（長いマーケティング文案はローカルに残す）
+// pricing.js の plan/pack（id = Stripe slug）へ Stripe の name・price・period を反映
+export function mergePlan(plan, bySlug) {
+	return { ...plan, ...stripePriceFields(stripeProduct(plan.id, bySlug)) };
+}
+
+// プロダクトページへ Stripe の name・description・価格を反映
+// （長いマーケティング文案 overview/steps/useCases/cta はローカルに残す）
 export function mergeProduct(product, bySlug) {
-	const prod = bySlug.get(product.pricing?.id);
-	if (!prod) return product;
+	const prod = stripeProduct(product.pricing.id, bySlug);
 	return {
 		...product,
-		name: prod.name,
-		pricing: mergePlan(product.pricing, bySlug),
+		...stripeIdentity(prod),
+		pricing: { ...product.pricing, ...stripePriceFields(prod) },
 	};
 }

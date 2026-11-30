@@ -1,12 +1,10 @@
-// ホームページのコンテンツ。
+// ホームページのコンテンツ（カード文案 + use cases セクション）。
+// カードの name・description は Stripe をデータソースとする（server loader が組み立てる）。
 export const productCards = [
 	{
 		slug: 'kguide',
-		name: 'kGuide',
 		tag: 'ガイド付きオンボーディング',
 		audience: '中堅〜大企業向け',
-		description:
-			'アプリ内にガイド付きオンボーディングツアーを作るプラグイン。操作手順を知らないユーザーはツアーを起動するだけで、データの入れ方をステップごとに案内されます。',
 		features: [
 			'アプリ内でツアーを作成',
 			'ユーザーはワンタップでツアー開始',
@@ -19,11 +17,8 @@ export const productCards = [
 	},
 	{
 		slug: 'ishi-kettei-kun',
-		name: '意思決定くん',
 		tag: 'コメント欄投票で意思決定',
 		audience: '中堅〜大企業向け',
-		description:
-			'アプリのコメント欄でそのまま投票を作成できるプラグイン。指定したユーザーとチームに自動で通知し、締切に達したら結果を全員に自動で通知します。',
 		features: [
 			'コメント欄で投票を作成',
 			'ユーザー・チームへの自動通知',
@@ -36,11 +31,8 @@ export const productCards = [
 	},
 	{
 		slug: 'hosted-mcp',
-		name: 'kintoneホスト型MCPサーバー',
 		tag: 'MCPによる精密なAI連携',
 		audience: '全規模対応',
-		description:
-			'1ドメイン1インスタンスでプロビジョニングされるホスト型MCPサーバー。アプリにインストールし、インテントベースのツールを定義するだけで、MCPを接続できるあらゆるAIがあなたのkintoneを使えます。',
 		features: [
 			'1ドメイン1インスタンス・運用ゼロ',
 			'フィールド単位でAIが見る情報を選択',

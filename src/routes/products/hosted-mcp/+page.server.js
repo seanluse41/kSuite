@@ -1,7 +1,7 @@
 import { hostedMcp } from '#lib/data/products.js';
-import { getCatalog, mergeProduct } from '#lib/catalog.js';
+import { requireCatalog, mergeProduct } from '#lib/catalog.js';
 
 export async function load() {
-	const { bySlug } = await getCatalog();
+	const bySlug = await requireCatalog();
 	return { product: mergeProduct(hostedMcp, bySlug) };
 }

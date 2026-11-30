@@ -1,14 +1,12 @@
-// プロダクトページのコンテンツ。各 /products/* ルートがインポートする。
+// プロダクトページのマーケティング文案（overview/steps/useCases/CTA）。
+// 各 /products/* ルートの server loader が Stripe（name/description/価格）と組み立てる。
 import { getPlan } from './pricing.js';
 
 const ctaBody = '価格・デモ・導入のご相談は、メールにてお受けしています。お気軽にご連絡ください。';
 
 export const kguide = {
-	name: 'kGuide',
 	tag: 'ガイド付きオンボーディングツアー',
 	audience: '中堅〜大企業向け',
-	description:
-		'アプリ内にガイド付きオンボーディングツアーを作るプラグイン。書面のガイドやスクリーンショットの資料を作らず、kintoneの中でそのまま操作案内ができます。ユーザーはツアーを起動するだけで、データの入れ方をステップごとに案内されます。',
 	overview: [
 		{
 			icon: 'bulb',
@@ -61,11 +59,8 @@ export const kguide = {
 };
 
 export const ishiKetteiKun = {
-	name: '意思決定くん',
 	tag: 'コメント欄投票で意思決定',
 	audience: '中堅〜大企業向け',
-	description:
-		'アプリのコメント欄でそのまま投票を作成できるプラグイン。決定は会議の中で行われがちで、議事録に残してもデータ化は難しいもの。意思決定くんは、投票を該当レコードのコメント欄に隣接して置き、決定を構造化されたデータとして残します。',
 	overview: [
 		{
 			icon: 'scale',
@@ -118,11 +113,8 @@ export const ishiKetteiKun = {
 };
 
 export const hostedMcp = {
-	name: 'kintoneホスト型MCPサーバー',
 	tag: 'MCPによる精密なAI連携',
 	audience: '全規模対応',
-	description:
-		'1ドメイン1インスタンスでプロビジョニングされるホスト型MCPサーバー。アプリにインストールしてインテントベースのツールを定義するだけで、MCPサーバーを接続できるあらゆるAIが、あなたのkintoneを「確実に」使うようになります。',
 	overview: [
 		{
 			icon: 'bolt',
