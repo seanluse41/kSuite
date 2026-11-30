@@ -34,6 +34,8 @@ export const plans = [
 export const pack = {
 	id: 'pack',
 	note: '+ 従量課金（ホスト型MCP）',
+	// features の index 2（個別購入より〜）は +page.server.js が
+	// Stripe 価格から計算して置換する（ここは書式参照用）。
 	features: [
 		'全3プロダクトを含む',
 		'kGuide・意思決定くん・ホスト型MCPサーバー',

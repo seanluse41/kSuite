@@ -30,7 +30,7 @@ function stripeIdentity(prod) {
 	return { name: prod.name, description: prod.description || '' };
 }
 
-// { name, price, period } を Stripe の有効な JPY 価格から（月額を優先）
+// { name, price, period, amount } を Stripe の有効な JPY 価格から（月額を優先）
 function stripePriceFields(prod) {
 	const jpy = (prod.prices || []).filter((p) => p.currency === 'jpy' && p.amount != null);
 	const price = jpy.find((p) => p.interval === 'month') ?? jpy[0];
@@ -39,6 +39,7 @@ function stripePriceFields(prod) {
 		name: prod.name,
 		price: formatJpy(price.amount),
 		period: PERIOD_LABELS[price.interval] ?? '',
+		amount: price.amount, // 生金額（パック割引の計算用）
 	};
 }
 
