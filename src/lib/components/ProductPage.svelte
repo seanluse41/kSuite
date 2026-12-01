@@ -2,6 +2,7 @@
 	import Icon from './Icon.svelte';
 	import MediaPlaceholder from './MediaPlaceholder.svelte';
 	import PricingCard from './PricingCard.svelte';
+	import { cart } from '#lib/cart.js';
 
 	// product = {
 	// 	name, tag, audience, description,
@@ -12,6 +13,8 @@
 	// }
 	// pack = { name, price, period } — Stripe の kSuiteパック価格（相互参照用）
 	let { product, pack } = $props();
+
+	const inCart = $derived($cart.includes(product.pricing.id));
 </script>
 
 <!-- Hero -->
@@ -47,13 +50,19 @@
 			<p class="mt-8 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">{product.description}</p>
 
 			<div class="mt-10 flex flex-col gap-4 sm:flex-row">
-				<a
-					href="/#contact"
+				<button
+					type="button"
+					onclick={() => cart.toggle(product.pricing.id)}
 					class="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-8 py-3.5 text-base font-semibold text-white shadow-md shadow-teal-600/20 transition hover:bg-teal-700"
 				>
-					問い合わせる
-					<span class="h-5 w-5"><Icon name="arrow" /></span>
-				</a>
+					{#if inCart}
+						<span class="h-5 w-5"><Icon name="check" /></span>
+						カートに追加済み
+					{:else}
+						カートに追加
+						<span class="h-5 w-5"><Icon name="arrow" /></span>
+					{/if}
+				</button>
 				<a
 					href="#overview"
 					class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-8 py-3.5 text-base font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50"
@@ -180,13 +189,27 @@
 				<div class="relative">
 					<h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">{product.ctaTitle}</h2>
 					<p class="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-300">{product.ctaBody}</p>
-					<a
-						href="/#contact"
-						class="mt-10 inline-flex items-center justify-center gap-2 rounded-xl bg-teal-500 px-8 py-3.5 text-base font-semibold text-white shadow-md shadow-teal-500/30 transition hover:bg-teal-400"
-					>
-						問い合わせる
-						<span class="h-5 w-5"><Icon name="arrow" /></span>
-					</a>
+					<div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+						<button
+							type="button"
+							onclick={() => cart.toggle(product.pricing.id)}
+							class="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-500 px-8 py-3.5 text-base font-semibold text-white shadow-md shadow-teal-500/30 transition hover:bg-teal-400"
+						>
+							{#if inCart}
+								<span class="h-5 w-5"><Icon name="check" /></span>
+								カートに追加済み
+							{:else}
+								カートに追加
+								<span class="h-5 w-5"><Icon name="arrow" /></span>
+							{/if}
+						</button>
+						<a
+							href="/#contact"
+							class="inline-flex items-center justify-center rounded-xl border border-slate-600 px-8 py-3.5 text-base font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white"
+						>
+							問い合わせる
+						</a>
+					</div>
 				</div>
 			</div>
 		</div>

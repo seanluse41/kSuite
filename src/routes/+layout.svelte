@@ -1,8 +1,9 @@
 <script>
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
+	import Cart from '#lib/components/Cart.svelte';
 
-	let { children } = $props();
+	let { children, data } = $props();
 </script>
 
 <svelte:head>
@@ -11,3 +12,4 @@
 </svelte:head>
 
 {@render children()}
+<Cart catalog={data.catalog} />

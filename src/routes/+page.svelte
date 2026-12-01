@@ -1,4 +1,5 @@
 <script>
+	import { onMount } from 'svelte';
 	import Header from '#lib/components/Header.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import ProductCard from '#lib/components/ProductCard.svelte';
@@ -8,6 +9,12 @@
 
 	// TODO: 問い合わせ先メールアドレスを確定して差し替え
 	const CONTACT_EMAIL = '';
+
+	// チェックアウトをキャンセルして戻ってきた場合のバナー
+	let checkoutCancelled = $state(false);
+	onMount(() => {
+		if (new URLSearchParams(window.location.search).get('checkout') === 'cancelled') checkoutCancelled = true;
+	});
 </script>
 
 <!-- Header -->
@@ -30,6 +37,12 @@
 </header>
 
 <main>
+	{#if checkoutCancelled}
+		<div class="border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-center text-sm text-amber-800">
+			チェックアウトをキャンセルしました。
+			<a href="/#pricing" class="font-semibold underline transition hover:text-amber-900">プランを再選択する</a>
+		</div>
+	{/if}
 	<!-- Hero -->
 	<section class="relative overflow-hidden">
 		<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
@@ -126,7 +139,7 @@
 				{#each data.plans as plan}
 					<PricingCard {...plan} />
 				{/each}
-				<PricingCard {...data.pack} highlight cta="パックで問い合わせる" />
+				<PricingCard {...data.pack} highlight />
 			</div>
 		</div>
 	</section>

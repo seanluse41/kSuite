@@ -1,17 +1,11 @@
 <script>
 	import Icon from './Icon.svelte';
+	import { cart } from '#lib/cart.js';
 
-	// plan = { name, price, period, note, features, href, highlight, cta }
-	let {
-		name,
-		price,
-		period,
-		note,
-		features,
-		href = '/#contact',
-		highlight = false,
-		cta = '問い合わせる',
-	} = $props();
+	// plan = { id, name, price, period, note, features, highlight, amount }
+	let { id, name, price, period, note, features, highlight = false } = $props();
+
+	const inCart = $derived($cart.includes(id));
 </script>
 
 <div
@@ -45,15 +39,23 @@
 	</ul>
 
 	<div class="mt-auto">
-		<a
-			href={href}
+		<button
+			type="button"
+			onclick={() => cart.toggle(id)}
 			class={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition ${
 				highlight
 					? 'bg-teal-600 text-white shadow-md shadow-teal-600/20 hover:bg-teal-700'
-					: 'border border-slate-300 text-slate-700 hover:border-slate-400 hover:bg-slate-50'
+					: inCart
+						? 'border border-teal-300 bg-teal-50 text-teal-700'
+						: 'border border-slate-300 text-slate-700 hover:border-slate-400 hover:bg-slate-50'
 			}`}
 		>
-			{cta}
-		</a>
+			{#if inCart}
+				<span class="h-4 w-4 text-teal-500"><Icon name="check" /></span>
+				カートに追加済み
+			{:else}
+				カートに追加
+			{/if}
+		</button>
 	</div>
 </div>
