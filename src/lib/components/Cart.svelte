@@ -1,10 +1,12 @@
 <script>
 	import { onMount } from 'svelte';
 	import { ShoppingCart, X } from 'lucide-svelte';
-	import { cart, cartOpen } from '#lib/cart.js';
+	import { getCart } from '#lib/cart.svelte';
 
 	// catalog = [{ id, name, price, period, amount }] — Stripe 由来の表示データ
 	let { catalog = [] } = $props();
+
+	const cart = getCart();
 
 	// SSR 段階では localStorage が読めないため、マウント後にのみ表示
 	let mounted = $state(false);
@@ -13,7 +15,7 @@
 	onMount(() => (mounted = true));
 
 	const items = $derived(
-		$cart
+		cart.slugs
 			.map((id) => {
 				const c = catalog.find((c) => c.id === id);
 				return c ? { id, name: c.name, period: c.period, amount: c.amount } : null;
@@ -30,7 +32,7 @@
 			const res = await fetch('/api/checkout', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ slugs: $cart }),
+				body: JSON.stringify({ slugs: cart.slugs }),
 			});
 			const data = await res.json().catch(() => ({}));
 			if (data.url) {
@@ -51,21 +53,21 @@
 		type="button"
 		class="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-teal-600 text-white shadow-lg shadow-teal-600/30 transition hover:bg-teal-700"
 		aria-label="カートをひらく"
-		onclick={() => cartOpen.set(true)}
+		onclick={() => (cart.open = true)}
 	>
 		<ShoppingCart class="h-6 w-6" stroke-width="1.5" />
-		{#if $cart.length > 0}
+		{#if cart.slugs.length > 0}
 			<span
 				class="absolute -top-1 -right-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-slate-900 px-1.5 text-xs font-bold"
 			>
-				{$cart.length}
+				{cart.slugs.length}
 			</span>
 		{/if}
 	</button>
 
-	{#if $cartOpen}
+	{#if cart.open}
 		<div class="fixed inset-0 z-50">
-			<div class="absolute inset-0 bg-slate-900/40" onclick={() => cartOpen.set(false)}></div>
+			<div class="absolute inset-0 bg-slate-900/40" onclick={() => (cart.open = false)}></div>
 			<aside
 				class="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
 				role="dialog"
@@ -77,7 +79,7 @@
 						type="button"
 						class="text-slate-400 transition hover:text-slate-600"
 						aria-label="閉じる"
-						onclick={() => cartOpen.set(false)}
+						onclick={() => (cart.open = false)}
 					>
 						<X class="h-5 w-5" stroke-width="1.5" />
 					</button>
@@ -109,7 +111,7 @@
 								</li>
 							{/each}
 						</ul>
-						{#if $cart.includes('pack')}
+						{#if cart.has('pack')}
 							<p class="mt-3 text-xs text-slate-500">kSuiteパックは全3プロダクトを含むプランです。</p>
 						{/if}
 					{/if}

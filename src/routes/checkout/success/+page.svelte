@@ -2,9 +2,10 @@
 	import { onMount } from 'svelte';
 	import Header from '#lib/components/Header.svelte';
 	import Icon from '#lib/components/Icon.svelte';
-	import { cart } from '#lib/cart.js';
+	import { getCart } from '#lib/cart.svelte';
 
 	let { data } = $props();
+	const cart = getCart();
 	// ページの load 結果はトップレベルにも data.page にも存在し得る（バージョン差に耐えるためフォールバック）。
 	const page = data.page ?? data;
 	const yen = (n) => '¥' + n.toLocaleString('ja-JP');

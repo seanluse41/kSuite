@@ -2,7 +2,7 @@
 	import Icon from './Icon.svelte';
 	import MediaPlaceholder from './MediaPlaceholder.svelte';
 	import PricingCard from './PricingCard.svelte';
-	import { cart, cartOpen } from '#lib/cart.js';
+	import { getCart } from '#lib/cart.svelte';
 
 	// product = {
 	// 	name, tag, audience, description,
@@ -14,7 +14,8 @@
 	// pack = { name, price, period } — Stripe の kSuiteパック価格（相互参照用）
 	let { product, pack } = $props();
 
-	const inCart = $derived($cart.includes(product.pricing.id));
+	const cart = getCart();
+	const inCart = $derived(cart.has(product.pricing.id));
 </script>
 
 <!-- Hero -->
@@ -52,7 +53,7 @@
 			<div class="mt-10 flex flex-col gap-4 sm:flex-row">
 				<button
 					type="button"
-					onclick={() => (inCart ? cartOpen.set(true) : cart.toggle(product.pricing.id))}
+					onclick={() => (inCart ? (cart.open = true) : cart.toggle(product.pricing.id))}
 						class="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-8 py-3.5 text-base font-semibold text-white shadow-md shadow-teal-600/20 transition hover:bg-teal-700"
 					>
 						{#if inCart}
@@ -191,7 +192,7 @@
 					<div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
 						<button
 							type="button"
-							onclick={() => (inCart ? cartOpen.set(true) : cart.toggle(product.pricing.id))}
+							onclick={() => (inCart ? (cart.open = true) : cart.toggle(product.pricing.id))}
 								class="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-500 px-8 py-3.5 text-base font-semibold text-white shadow-md shadow-teal-500/30 transition hover:bg-teal-400"
 							>
 								{#if inCart}

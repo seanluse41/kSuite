@@ -1,11 +1,12 @@
 <script>
 	import Icon from './Icon.svelte';
-	import { cart, cartOpen } from '#lib/cart.js';
+	import { getCart } from '#lib/cart.svelte';
 
 	// plan = { id, name, price, period, note, features, highlight, amount }
 	let { id, name, price, period, note, features, highlight = false } = $props();
 
-	const inCart = $derived($cart.includes(id));
+	const cart = getCart();
+	const inCart = $derived(cart.has(id));
 </script>
 
 <div
@@ -41,7 +42,7 @@
 	<div class="mt-auto">
 		<button
 			type="button"
-			onclick={() => (inCart ? cartOpen.set(true) : cart.toggle(id))}
+			onclick={() => (inCart ? (cart.open = true) : cart.toggle(id))}
 			class={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition ${
 				highlight
 					? 'bg-teal-600 text-white shadow-md shadow-teal-600/20 hover:bg-teal-700'
