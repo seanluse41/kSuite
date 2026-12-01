@@ -1,14 +1,13 @@
 <script>
 	import { onMount } from 'svelte';
 	import { ShoppingCart, X } from 'lucide-svelte';
-	import { cart } from '#lib/cart.js';
+	import { cart, cartOpen } from '#lib/cart.js';
 
 	// catalog = [{ id, name, price, period, amount }] — Stripe 由来の表示データ
 	let { catalog = [] } = $props();
 
 	// SSR 段階では localStorage が読めないため、マウント後にのみ表示
 	let mounted = $state(false);
-	let open = $state(false);
 	let loading = $state(false);
 	let errorMsg = $state('');
 	onMount(() => (mounted = true));
@@ -52,7 +51,7 @@
 		type="button"
 		class="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-teal-600 text-white shadow-lg shadow-teal-600/30 transition hover:bg-teal-700"
 		aria-label="カートをひらく"
-		onclick={() => (open = true)}
+		onclick={() => cartOpen.set(true)}
 	>
 		<ShoppingCart class="h-6 w-6" stroke-width="1.5" />
 		{#if $cart.length > 0}
@@ -64,9 +63,9 @@
 		{/if}
 	</button>
 
-	{#if open}
+	{#if $cartOpen}
 		<div class="fixed inset-0 z-50">
-			<div class="absolute inset-0 bg-slate-900/40" onclick={() => (open = false)}></div>
+			<div class="absolute inset-0 bg-slate-900/40" onclick={() => cartOpen.set(false)}></div>
 			<aside
 				class="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
 				role="dialog"
@@ -78,7 +77,7 @@
 						type="button"
 						class="text-slate-400 transition hover:text-slate-600"
 						aria-label="閉じる"
-						onclick={() => (open = false)}
+						onclick={() => cartOpen.set(false)}
 					>
 						<X class="h-5 w-5" stroke-width="1.5" />
 					</button>

@@ -1,6 +1,6 @@
 <script>
 	import Icon from './Icon.svelte';
-	import { cart } from '#lib/cart.js';
+	import { cart, cartOpen } from '#lib/cart.js';
 
 	// plan = { id, name, price, period, note, features, highlight, amount }
 	let { id, name, price, period, note, features, highlight = false } = $props();
@@ -41,7 +41,7 @@
 	<div class="mt-auto">
 		<button
 			type="button"
-			onclick={() => cart.toggle(id)}
+			onclick={() => (inCart ? cartOpen.set(true) : cart.toggle(id))}
 			class={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition ${
 				highlight
 					? 'bg-teal-600 text-white shadow-md shadow-teal-600/20 hover:bg-teal-700'
@@ -51,8 +51,7 @@
 			}`}
 		>
 			{#if inCart}
-				<span class="h-4 w-4 text-teal-500"><Icon name="check" /></span>
-				カートに追加済み
+				カートの表示
 			{:else}
 				カートに追加
 			{/if}

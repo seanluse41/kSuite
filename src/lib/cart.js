@@ -1,7 +1,7 @@
 import { writable } from 'svelte/store';
 
 // カート状態（選択したプランの slug 配列）。localStorage に永続化。
-const STORAGE_KEY = '***';
+const STORAGE_KEY = 'ksuite_cart';
 const SLUGS = ['kguide', 'ishi-kettei-kun', 'hosted-mcp', 'pack'];
 
 function safeLoad() {
@@ -45,3 +45,6 @@ function createCart() {
 }
 
 export const cart = createCart();
+
+// カートドロワーの開閉状態（「カートの表示」ボタンから開く用）
+export const cartOpen = writable(false);

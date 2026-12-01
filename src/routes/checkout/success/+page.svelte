@@ -1,9 +1,20 @@
 <script>
+	import { onMount } from 'svelte';
 	import Header from '#lib/components/Header.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import { cart } from '#lib/cart.js';
 
 	let { data } = $props();
+	// ページの load 結果はトップレベルにも data.page にも存在し得る（バージョン差に耐えるためフォールバック）。
+	const page = data.page ?? data;
 	const yen = (n) => '¥' + n.toLocaleString('ja-JP');
+
+	// 購入完了後はカートをクリア。
+	// success_url へのリダイレクトは Stripe が支払い成立時のみ行うため、
+	// session_id が存在すればクリアしてよい（payment_status の API 反映タイミングに依存しない）。
+	onMount(() => {
+		if (page.hasSession) cart.clear();
+	});
 </script>
 
 <header class="border-b border-slate-200 bg-white">
