@@ -41,8 +41,29 @@
 				</span>
 			</div>
 
-			<h1 class="mt-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">{product.name}</h1>
-			<p class="mt-3 text-xl font-semibold text-teal-600 sm:text-2xl">{product.tag}</p>
+			{#if product.hero}
+				<h1 class="mt-6 text-5xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl">
+					{product.hero.headline}
+					<br />
+					{product.hero.headline2}
+				</h1>
+				<p class="mt-6 text-lg leading-8 text-slate-600 sm:text-xl">{product.hero.pain}</p>
+				<p class="mt-8 text-base font-semibold text-slate-900">{product.name}だと言い切れる：</p>
+				<div class="mt-4 grid gap-4 sm:grid-cols-3">
+					{#each product.hero.claims as claim}
+						<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+							<div class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-600 ring-1 ring-teal-100">
+								<span class="h-5 w-5"><Icon name={claim.icon} /></span>
+							</div>
+							<h2 class="mt-3 font-bold text-slate-900">{claim.title}</h2>
+							<p class="mt-1.5 text-sm leading-6 text-slate-600">{claim.description}</p>
+						</div>
+					{/each}
+				</div>
+			{:else}
+				<h1 class="mt-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">{product.name}</h1>
+				<p class="mt-3 text-xl font-semibold text-teal-600 sm:text-2xl">{product.tag}</p>
+			{/if}
 
 			<div class="mt-8">
 				<MediaPlaceholder label="プロダクトのスクリーンショット" sublabel="一目でプロダクトの外観が分かる画面" wide />

@@ -115,6 +115,31 @@ export const ishiKetteiKun = {
 export const hostedMcp = {
 	tag: 'MCPによる精密なAI連携',
 	audience: '全規模対応',
+	hero: {
+		headline: '言い切れる',
+		headline2: 'Kintone AI 活用。',
+		pain: '便利なAIなのに、なんだか不安。',
+		claims: [
+			{
+				icon: 'target',
+				title: '送るデータも、送らないデータも',
+				description:
+					'クエリでAIが見られるフィールドを選べるため、AIが何を「送った」のか、何を「一切見ずに済ませた」のか、言い切れます。',
+			},
+			{
+				icon: 'lock',
+				title: '固定値は、確実に届く',
+				description:
+					'指定した値は固定値としてロックされ、確実にkintoneへ送信されます。AIが勝手に値を当てはめる・捏造することは構造的に起きません。',
+			},
+			{
+				icon: 'scroll',
+				title: '監査ログで、起きたことを全て追跡',
+				description:
+					'ユーザー単位でツールが付与され、誰がいつどのツールを呼び出したかが詳細ログに残ります。監査とガバナンスにそのまま使えます。',
+			},
+		],
+	},
 	overview: [
 		{
 			icon: 'bolt',
