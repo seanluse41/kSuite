@@ -56,11 +56,12 @@
 				kintone向けプラグイン3点
 			</p>
 			<h1 class="mx-auto mt-6 max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl sm:leading-tight">
-				kintoneに、AIの力を。
+				kintoneの課題を、シンプルに、手頃な価格で。
 			</h1>
 			<p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
 				kSuiteは、kintoneを拡張するプラグインの3点セット。<br class="hidden sm:block" />
-				ガイド付きオンボーディングツアー、コメント欄投票による意思決定、MCPによる精密なAI連携。
+				ガイド付きオンボーディングツアー、コメント欄投票による意思決定、言い切れるAI連携。
+				単体でもパックでも、わかりやすい月額で。
 			</p>
 			<div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
 				<a
@@ -106,9 +107,9 @@
 		<div class="mx-auto max-w-6xl px-4 sm:px-6">
 			<div class="mx-auto max-w-2xl text-center">
 				<p class="text-sm font-semibold uppercase tracking-widest text-teal-600">Use Cases</p>
-				<h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">こんな場面で、MCPサーバー</h2>
+				<h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">kintoneの課題は、こんな形です</h2>
 				<p class="mt-4 text-base leading-7 text-slate-600">
-					AIに「もっと自由に」ではなく「確実に」使ってほしいときに。
+					それぞれのプロダクトが1つの課題を引き受けます。シンプルで、手頃な価格で。
 				</p>
 			</div>
 			<div class="mt-14 grid gap-10 sm:grid-cols-3">
@@ -119,6 +120,7 @@
 						</div>
 						<h3 class="mt-4 text-lg font-bold text-slate-900">{uc.title}</h3>
 						<p class="mt-2 text-sm leading-6 text-slate-600">{uc.description}</p>
+						<p class="mt-3 text-xs font-semibold tracking-wide text-teal-600">{uc.product}</p>
 					</div>
 				{/each}
 			</div>
