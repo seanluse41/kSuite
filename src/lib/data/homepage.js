@@ -49,22 +49,19 @@ export const productCards = [
 export const useCases = [
 	{
 		title: '「どう使うか」が消えない',
-		description:
-			'アプリの数だけ「操作がわからない」ユーザーが残る。アプリ内のワンタップツアーなら、書面も手引きも不要に。',
+		description: 'アプリ内のワンタップツアーで、書面も手引きも不要に。',
 		icon: 'bulb',
 		product: 'kGuide',
 	},
 	{
 		title: '「決定」が記録に残らない',
-		description:
-			'会議で出た決定は議事録に埋もれ、データ化されない。コメント欄の投票なら、決定とデータが隣り合って残り続ける。',
+		description: 'コメント欄の投票で、決定を構造化データとして残す。',
 		icon: 'scale',
 		product: '意思決定くん',
 	},
 	{
 		title: 'AIは使いたい、でも不安',
-		description:
-			'プライバシーも幻覚も負担に。フィールド単位での情報開示と固定値で、AI連携を「言い切れる」ものに。',
+		description: '固定値とフィールド制限で、AI連携を「言い切れる」ものに。',
 		icon: 'lock',
 		product: 'あんしん MCP クリエイター for Kintone',
 	},

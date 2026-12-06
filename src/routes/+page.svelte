@@ -59,9 +59,8 @@
 				kintoneの課題を、シンプルに、手頃な価格で。
 			</h1>
 			<p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
-				kSuiteは、kintoneを拡張するプラグインの3点セット。<br class="hidden sm:block" />
-				ガイド付きオンボーディングツアー、コメント欄投票による意思決定、言い切れるAI連携。
-				単体でもパックでも、わかりやすい月額で。
+				kSuiteは、kintone向けプラグインの3点セット。<br class="hidden sm:block" />
+				単体でも、パックでも。
 			</p>
 			<div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
 				<a
@@ -89,7 +88,7 @@
 				<p class="text-sm font-semibold uppercase tracking-widest text-teal-600">Products</p>
 				<h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">3つのプロダクト</h2>
 				<p class="mt-4 text-base leading-7 text-slate-600">
-					それぞれ単体でご購入いただけます。「人をガイドする」「意見をまとめる」「AIにつなぐ」— kintoneの3つの課題をカバーします。
+					それぞれ単体でご購入いただけます。「人をガイドする」「意見をまとめる」「AIにつなぐ」。
 				</p>
 			</div>
 			<div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -109,7 +108,7 @@
 				<p class="text-sm font-semibold uppercase tracking-widest text-teal-600">Use Cases</p>
 				<h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">kintoneの課題は、こんな形です</h2>
 				<p class="mt-4 text-base leading-7 text-slate-600">
-					それぞれのプロダクトが1つの課題を引き受けます。シンプルで、手頃な価格で。
+					それぞれのプロダクトが、1つの課題を。
 				</p>
 			</div>
 			<div class="mt-14 grid gap-10 sm:grid-cols-3">
